@@ -1,0 +1,48 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+
+[user]
+	name = Erik Wright
+	email = yo@oheriko.com
+
+[init]
+    defaultBranch = main
+
+[fetch]
+	prune = true
+
+[alias]
+    br = branch
+    brs = "for-each-ref --sort=-committerdate --format=%(refname:short) refs/remotes/"
+    ci = commit
+    co = checkout
+    st = status
+    info = "!sh -c '[ $# -ne 0 ] && git remote show $1 && exit 0 || \
+      [ $# -eq 0 ] && git remote show origin && exit 0' -"
+    l = "log --all --graph --decorate --oneline"
+    lg = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset \
+      %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative"
+    lo = "log --graph --decorate --pretty=oneline --abbrev-commit"
+
+[gpg]
+    format = ssh
+
+[gpg "ssh"]
+    program = /usr/bin/ssh-keygen
+
+[pull]
+	rebase = false
+
+[push]
+    autoSetupRemote = true
+
+; [core]
+; 	pager = delta
+;
+
+[alias]
+[merge]
+	ff = true

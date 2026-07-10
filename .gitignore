@@ -1,6 +1,5 @@
 *
 !.gitignore
-**/.claude/
 !.config/
 .config/*
 !.config/ghostty
@@ -22,4 +21,5 @@
 !.zsh-vi-mode
 !.zsh-vi-mode/**
 !.zshrc
+**/.claude/
 **/.env*
