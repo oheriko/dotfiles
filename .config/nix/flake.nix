@@ -26,13 +26,13 @@
       };
     in
     {
-      homeConfigurations."erik" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [ ./home.nix ];
-        extraSpecialArgs = {
-          inherit inputs;
-        };
-      };
+      # homeConfigurations."erik" = home-manager.lib.homeManagerConfiguration {
+      #   inherit pkgs;
+      #   modules = [ ./home.nix ];
+      #   extraSpecialArgs = {
+      #     inherit inputs;
+      #   };
+      # };
 
       devShells.${system} = {
         default = pkgs.mkShell {

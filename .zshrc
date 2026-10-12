@@ -123,6 +123,8 @@ esac
 # Navigation
 # alias cd='z'
 
+alias bat="batcat"
+
 # File listing (eza)
 # alias l='eza -la --git --group-directories-first --sort=Name'
 # alias ls='eza --icons --sort=Name'
@@ -132,7 +134,7 @@ esac
 # alias lg='eza -la --icons --git --header --sort=Name'
 alias l='eza -la --git --group-directories-first --sort=Name'
 alias li='eza -la --git --group-directories-first --sort=Name --ignore-glob="node_modules|.git|dist|target"'
-alias lt='eza -alT -L=5 -I .git -I node_modules --group-directories-first'
+alias lt="eza -alT -L=5 -I '.git|node_modules' --group-directories-first"
 
 # Git
 alias lz='lazygit'
@@ -169,3 +171,26 @@ export NVM_DIR="$HOME/.nvm"
 # opencode
 export PATH=/home/erik/.opencode/bin:$PATH
 export PATH="$HOME/.local/zig-x86_64-linux-0.17.0-dev.657+2faf8debf:$PATH"
+_styx_precmd() {
+        if command -v styx &> /dev/null; then
+                # Look for .styx/styx.toml in current directory or parents
+                local dir="$PWD"
+                while [[ "$dir" != "/" ]]; do
+                        if [[ -f "$dir/.styx/styx.toml" ]]; then
+                                # Found a config, load the environment
+                                eval "$(styx env --export-format=shell)"
+                                return 0
+                        fi
+                        dir="$(dirname "$dir")"
+                done
+        fi
+        return 0
+}
+
+# pnpm
+export PNPM_HOME="/home/erik/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
